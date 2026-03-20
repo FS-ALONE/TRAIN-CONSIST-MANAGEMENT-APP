@@ -5,13 +5,27 @@ public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        System.out.println("Welcome to Train Consist Management System");
-        System.out.println("Initializing train consist...\n");
+        System.out.println("Train Consist Management System v2.0\n");
 
         List<String> bogies = new ArrayList<>();
 
-        System.out.println("Initial Bogie Count: " + bogies.size());
+        bogies.add("S1");
+        bogies.add("S2");
+        bogies.add("S3");
 
-        System.out.println("\nSystem ready.");
+        System.out.println("Bogies after addition: " + bogies);
+
+        bogies.remove("S2");
+
+        System.out.println("Bogies after removal: " + bogies);
+
+        String checkBogie = "S3";
+        if (bogies.contains(checkBogie)) {
+            System.out.println("Bogie " + checkBogie + " exists in the train.");
+        } else {
+            System.out.println("Bogie " + checkBogie + " does not exist.");
+        }
+
+        System.out.println("\nSystem running...");
     }
 }

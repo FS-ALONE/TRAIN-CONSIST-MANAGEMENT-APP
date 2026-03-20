@@ -5,27 +5,23 @@ public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        System.out.println("Train Consist Management System v3.0\n");
+        System.out.println("Train Consist Management System v4.0\n");
 
         Set<String> bogies = new HashSet<>();
 
-        bogies.add("BG101");
-        bogies.add("BG102");
-        bogies.add("BG103");
+        String[] inputs = {"BG101", "BG102", "BG103", "BG101", "BG104", "BG102"};
 
-        boolean isAdded = bogies.add("BG101");
+        for (String bogie : inputs) {
+            boolean added = bogies.add(bogie);
 
-        if (!isAdded) {
-            System.out.println("Duplicate bogie detected: BG101 not added.");
+            if (!added) {
+                System.out.println("Duplicate ignored: " + bogie);
+            }
         }
 
-        System.out.println("\nCurrent Bogies: " + bogies);
-
-        String check = "BG102";
-        if (bogies.contains(check)) {
-            System.out.println("Bogie " + check + " exists.");
-        } else {
-            System.out.println("Bogie " + check + " not found.");
+        System.out.println("\nFinal Unique Bogies:");
+        for (String b : bogies) {
+            System.out.println(b);
         }
 
         System.out.println("\nSystem running...");

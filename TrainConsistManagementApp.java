@@ -1,45 +1,48 @@
 import java.util.*;
-
-// Bogie Class
-class Bogie {
-    String name;
-    int capacity;
-
-    // Constructor
-    Bogie(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
-    }
-
-    // Display Method
-    void display() {
-        System.out.println(name + " - Capacity: " + capacity);
-    }
-}
+import java.util.regex.*;
 
 // Main Class
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        // Step 1: Create List of Bogies
-        List<Bogie> bogies = new ArrayList<>();
-        bogies.add(new Bogie("Sleeper", 72));
-        bogies.add(new Bogie("AC Chair", 56));
-        bogies.add(new Bogie("First Class", 24));
-        bogies.add(new Bogie("Sleeper", 70));
+        Scanner sc = new Scanner(System.in);
 
-        // Step 2: Stream → map → reduce
-        int totalSeats = bogies.stream()
-                .map(b -> b.capacity)           // Extract capacity
-                .reduce(0, Integer::sum);       // Aggregate (sum)
+        // Step 1: Take User Input
+        System.out.print("Enter Train ID: ");
+        String trainId = sc.nextLine();
 
-        // Step 3: Display Total
-        System.out.println("Total Seating Capacity of Train: " + totalSeats);
+        System.out.print("Enter Cargo Code: ");
+        String cargoCode = sc.nextLine();
 
-        // Step 4: Show Original List (unchanged proof)
-        System.out.println("\nOriginal Bogie List:");
-        for (Bogie b : bogies) {
-            b.display();
+        // Step 2: Define Regex Patterns
+        String trainRegex = "TRN-\\d{4}";
+        String cargoRegex = "PET-[A-Z]{2}";
+
+        // Step 3: Compile Patterns
+        Pattern trainPattern = Pattern.compile(trainRegex);
+        Pattern cargoPattern = Pattern.compile(cargoRegex);
+
+        // Step 4: Create Matcher Objects
+        Matcher trainMatcher = trainPattern.matcher(trainId);
+        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
+
+        // Step 5: Validate using matches()
+        boolean isTrainValid = trainMatcher.matches();
+        boolean isCargoValid = cargoMatcher.matches();
+
+        // Step 6: Display Results
+        if (isTrainValid) {
+            System.out.println("Train ID is VALID ✅");
+        } else {
+            System.out.println("Train ID is INVALID ❌");
         }
+
+        if (isCargoValid) {
+            System.out.println("Cargo Code is VALID ✅");
+        } else {
+            System.out.println("Cargo Code is INVALID ❌");
+        }
+
+        sc.close();
     }
 }

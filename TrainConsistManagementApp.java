@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.stream.*;
 
 // Bogie Class
 class Bogie {
@@ -21,26 +22,25 @@ class Bogie {
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        // Create List of Bogies
+        // Step 1: Create List of Bogies (same as UC7)
         List<Bogie> bogies = new ArrayList<>();
-
-        // Add Passenger Bogies
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 24));
 
-        // Sort in Ascending Order (Low → High)
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        // Step 2: Convert List to Stream and Apply Filter
+        List<Bogie> filteredBogies = bogies.stream()
+                .filter(b -> b.capacity > 60)   // Condition
+                .collect(Collectors.toList());  // Convert back to List
 
-        System.out.println("Bogies Sorted by Capacity (Ascending):");
-        for (Bogie b : bogies) {
+        // Step 3: Display Filtered Bogies
+        System.out.println("Filtered Bogies (Capacity > 60):");
+        for (Bogie b : filteredBogies) {
             b.display();
         }
 
-        // Sort in Descending Order (High → Low)
-        bogies.sort(Comparator.comparingInt((Bogie b) -> b.capacity).reversed());
-
-        System.out.println("\nBogies Sorted by Capacity (Descending):");
+        // Step 4: Show Original List (to prove it is unchanged)
+        System.out.println("\nOriginal Bogie List:");
         for (Bogie b : bogies) {
             b.display();
         }

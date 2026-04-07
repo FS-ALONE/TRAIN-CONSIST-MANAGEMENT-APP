@@ -1,48 +1,52 @@
 import java.util.*;
-import java.util.regex.*;
+
+// GoodsBogie Class
+class GoodsBogie {
+    String type;
+    String cargo;
+
+    // Constructor
+    GoodsBogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+    }
+
+    // Display Method
+    void display() {
+        System.out.println(type + " Bogie carrying " + cargo);
+    }
+}
 
 // Main Class
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
+        // Step 1: Create List of Goods Bogies
+        List<GoodsBogie> bogies = new ArrayList<>();
+        bogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        bogies.add(new GoodsBogie("Rectangular", "Coal"));
+        bogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        // Try changing to "Coal" to test failure
 
-        // Step 1: Take User Input
-        System.out.print("Enter Train ID: ");
-        String trainId = sc.nextLine();
+        // Step 2: Apply Safety Rule using allMatch()
+        boolean isSafe = bogies.stream()
+                .allMatch(b ->
+                        // Rule: Cylindrical → only Petroleum allowed
+                        !b.type.equalsIgnoreCase("Cylindrical") ||
+                        b.cargo.equalsIgnoreCase("Petroleum")
+                );
 
-        System.out.print("Enter Cargo Code: ");
-        String cargoCode = sc.nextLine();
-
-        // Step 2: Define Regex Patterns
-        String trainRegex = "TRN-\\d{4}";
-        String cargoRegex = "PET-[A-Z]{2}";
-
-        // Step 3: Compile Patterns
-        Pattern trainPattern = Pattern.compile(trainRegex);
-        Pattern cargoPattern = Pattern.compile(cargoRegex);
-
-        // Step 4: Create Matcher Objects
-        Matcher trainMatcher = trainPattern.matcher(trainId);
-        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
-
-        // Step 5: Validate using matches()
-        boolean isTrainValid = trainMatcher.matches();
-        boolean isCargoValid = cargoMatcher.matches();
-
-        // Step 6: Display Results
-        if (isTrainValid) {
-            System.out.println("Train ID is VALID ✅");
-        } else {
-            System.out.println("Train ID is INVALID ❌");
+        // Step 3: Display Bogies
+        System.out.println("Goods Bogie Details:");
+        for (GoodsBogie b : bogies) {
+            b.display();
         }
 
-        if (isCargoValid) {
-            System.out.println("Cargo Code is VALID ✅");
+        // Step 4: Display Safety Result
+        if (isSafe) {
+            System.out.println("\nTrain is SAFETY COMPLIANT ✅");
         } else {
-            System.out.println("Cargo Code is INVALID ❌");
+            System.out.println("\nTrain is NOT SAFE ❌");
         }
-
-        sc.close();
     }
 }

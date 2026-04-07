@@ -1,5 +1,4 @@
 import java.util.*;
-import java.util.stream.*;
 
 // Bogie Class
 class Bogie {
@@ -14,7 +13,7 @@ class Bogie {
 
     // Display Method
     void display() {
-        System.out.println("   " + name + " - Capacity: " + capacity);
+        System.out.println(name + " - Capacity: " + capacity);
     }
 }
 
@@ -26,30 +25,21 @@ public class TrainConsistManagementApp {
         List<Bogie> bogies = new ArrayList<>();
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
-        bogies.add(new Bogie("Sleeper", 70));
         bogies.add(new Bogie("First Class", 24));
-        bogies.add(new Bogie("AC Chair", 60));
+        bogies.add(new Bogie("Sleeper", 70));
 
-        // Step 2: Group using Stream + groupingBy
-        Map<String, List<Bogie>> groupedBogies = bogies.stream()
-                .collect(Collectors.groupingBy(b -> b.name));
+        // Step 2: Stream → map → reduce
+        int totalSeats = bogies.stream()
+                .map(b -> b.capacity)           // Extract capacity
+                .reduce(0, Integer::sum);       // Aggregate (sum)
 
-        // Step 3: Display Grouped Data
-        System.out.println("Grouped Bogies by Type:\n");
-
-        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
-            System.out.println("Type: " + entry.getKey());
-
-            for (Bogie b : entry.getValue()) {
-                b.display();
-            }
-            System.out.println();
-        }
+        // Step 3: Display Total
+        System.out.println("Total Seating Capacity of Train: " + totalSeats);
 
         // Step 4: Show Original List (unchanged proof)
-        System.out.println("Original Bogie List:\n");
+        System.out.println("\nOriginal Bogie List:");
         for (Bogie b : bogies) {
-            System.out.println(b.name + " - Capacity: " + b.capacity);
+            b.display();
         }
     }
 }

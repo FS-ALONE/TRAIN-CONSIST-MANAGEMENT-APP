@@ -14,7 +14,7 @@ class Bogie {
 
     // Display Method
     void display() {
-        System.out.println(name + " - Capacity: " + capacity);
+        System.out.println("   " + name + " - Capacity: " + capacity);
     }
 }
 
@@ -22,27 +22,34 @@ class Bogie {
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        // Step 1: Create List of Bogies (same as UC7)
+        // Step 1: Create List of Bogies
         List<Bogie> bogies = new ArrayList<>();
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("Sleeper", 70));
         bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("AC Chair", 60));
 
-        // Step 2: Convert List to Stream and Apply Filter
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)   // Condition
-                .collect(Collectors.toList());  // Convert back to List
+        // Step 2: Group using Stream + groupingBy
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.name));
 
-        // Step 3: Display Filtered Bogies
-        System.out.println("Filtered Bogies (Capacity > 60):");
-        for (Bogie b : filteredBogies) {
-            b.display();
+        // Step 3: Display Grouped Data
+        System.out.println("Grouped Bogies by Type:\n");
+
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("Type: " + entry.getKey());
+
+            for (Bogie b : entry.getValue()) {
+                b.display();
+            }
+            System.out.println();
         }
 
-        // Step 4: Show Original List (to prove it is unchanged)
-        System.out.println("\nOriginal Bogie List:");
+        // Step 4: Show Original List (unchanged proof)
+        System.out.println("Original Bogie List:\n");
         for (Bogie b : bogies) {
-            b.display();
+            System.out.println(b.name + " - Capacity: " + b.capacity);
         }
     }
 }

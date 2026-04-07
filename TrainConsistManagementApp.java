@@ -3,41 +3,40 @@ import java.util.*;
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        // Step 1: Sorted array of Bogie IDs (VERY IMPORTANT)
-        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        // Step 1: Create bogie collection (try empty list to test)
+        List<String> bogieIds = new ArrayList<>();
+        // Uncomment below to test valid case
+        // bogieIds.add("BG101");
+        // bogieIds.add("BG205");
 
-        // Step 2: Take input
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter Bogie ID to search: ");
         String key = sc.nextLine();
 
-        // Step 3: Initialize pointers
-        int low = 0;
-        int high = bogieIds.length - 1;
-        boolean found = false;
-
-        // Step 4: Binary Search Logic
-        while (low <= high) {
-            int mid = (low + high) / 2;
-
-            int result = key.compareTo(bogieIds[mid]);
-
-            if (result == 0) {
-                System.out.println("Bogie ID found at position: " + mid);
-                found = true;
-                break;
-            } 
-            else if (result > 0) {
-                low = mid + 1; // search right half
-            } 
-            else {
-                high = mid - 1; // search left half
+        try {
+            // Step 2: Defensive Check
+            if (bogieIds.isEmpty()) {
+                throw new IllegalStateException("Cannot perform search: No bogies available in the train.");
             }
-        }
 
-        // Step 5: Not found case
-        if (!found) {
-            System.out.println("Bogie ID not found.");
+            // Step 3: Linear Search (can be replaced with binary)
+            boolean found = false;
+
+            for (String id : bogieIds) {
+                if (id.equals(key)) {
+                    System.out.println("Bogie ID found: " + id);
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Bogie ID not found.");
+            }
+
+        } catch (IllegalStateException e) {
+            // Step 4: Handle Exception
+            System.out.println("Error: " + e.getMessage());
         }
 
         sc.close();

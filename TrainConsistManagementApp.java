@@ -1,56 +1,64 @@
-import java.util.*;
-
-// Step 1: Custom Exception Class
-class InvalidCapacityException extends Exception {
-    public InvalidCapacityException(String message) {
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) {
         super(message);
     }
 }
 
-// Step 2: Passenger Bogie Class
-class PassengerBogie {
-    String name;
-    int capacity;
+// Step 2: Goods Bogie Class
+class GoodsBogie {
+    String type;
+    String cargo;
 
-    // Constructor with validation
-    PassengerBogie(String name, int capacity) throws InvalidCapacityException {
-
-        if (capacity <= 0) {
-            throw new InvalidCapacityException("Capacity must be greater than zero");
-        }
-
-        this.name = name;
-        this.capacity = capacity;
+    GoodsBogie(String type) {
+        this.type = type;
     }
 
-    // Display Method
+    // Method to assign cargo safely
+    void assignCargo(String cargo) {
+        try {
+            // Step 3: Validate Rule
+            if (type.equalsIgnoreCase("Rectangular") && cargo.equalsIgnoreCase("Petroleum")) {
+                throw new CargoSafetyException("Unsafe Assignment: Petroleum cannot be loaded in Rectangular bogie");
+            }
+
+            // Safe assignment
+            this.cargo = cargo;
+            System.out.println(type + " Bogie successfully assigned cargo: " + cargo);
+
+        } catch (CargoSafetyException e) {
+            // Step 4: Handle Exception
+            System.out.println("Error: " + e.getMessage());
+
+        } finally {
+            // Step 5: Always Executes
+            System.out.println("Cargo assignment attempt completed for " + type + " bogie\n");
+        }
+    }
+
     void display() {
-        System.out.println(name + " - Capacity: " + capacity);
+        System.out.println(type + " Bogie carrying: " + (cargo != null ? cargo : "No Cargo"));
     }
 }
 
-// Step 3: Main Class
+// Step 6: Main Class
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        List<PassengerBogie> bogies = new ArrayList<>();
+        GoodsBogie b1 = new GoodsBogie("Cylindrical");
+        GoodsBogie b2 = new GoodsBogie("Rectangular");
 
-        try {
-            // Valid Bogies
-            bogies.add(new PassengerBogie("Sleeper", 72));
-            bogies.add(new PassengerBogie("AC Chair", 56));
+        // Safe Assignment
+        b1.assignCargo("Petroleum");
 
-            // Invalid Bogie (will throw exception)
-            bogies.add(new PassengerBogie("First Class", 0));
+        // Unsafe Assignment (will trigger exception)
+        b2.assignCargo("Petroleum");
 
-        } catch (InvalidCapacityException e) {
-            System.out.println("Error: " + e.getMessage());
-        }
+        // Another Safe Assignment (program continues)
+        b2.assignCargo("Coal");
 
-        // Display valid bogies only
-        System.out.println("\nValid Bogies in Train:");
-        for (PassengerBogie b : bogies) {
-            b.display();
-        }
+        // Final Status
+        System.out.println("Final Bogie Status:");
+        b1.display();
+        b2.display();
     }
 }

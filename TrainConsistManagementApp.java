@@ -1,56 +1,56 @@
 import java.util.*;
-import java.util.stream.*;
 
-// Bogie Class
-class Bogie {
-    String name;
-    int capacity;
-
-    Bogie(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
+// Step 1: Custom Exception Class
+class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
     }
 }
 
-// Main Class
+// Step 2: Passenger Bogie Class
+class PassengerBogie {
+    String name;
+    int capacity;
+
+    // Constructor with validation
+    PassengerBogie(String name, int capacity) throws InvalidCapacityException {
+
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than zero");
+        }
+
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    // Display Method
+    void display() {
+        System.out.println(name + " - Capacity: " + capacity);
+    }
+}
+
+// Step 3: Main Class
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        // Step 1: Create Large Dataset
-        List<Bogie> bogies = new ArrayList<>();
+        List<PassengerBogie> bogies = new ArrayList<>();
 
-        for (int i = 0; i < 100000; i++) {
-            bogies.add(new Bogie("Sleeper", (int)(Math.random() * 100)));
+        try {
+            // Valid Bogies
+            bogies.add(new PassengerBogie("Sleeper", 72));
+            bogies.add(new PassengerBogie("AC Chair", 56));
+
+            // Invalid Bogie (will throw exception)
+            bogies.add(new PassengerBogie("First Class", 0));
+
+        } catch (InvalidCapacityException e) {
+            System.out.println("Error: " + e.getMessage());
         }
 
-        // ---------------- LOOP APPROACH ----------------
-        long startLoop = System.nanoTime();
-
-        List<Bogie> loopResult = new ArrayList<>();
-        for (Bogie b : bogies) {
-            if (b.capacity > 60) {
-                loopResult.add(b);
-            }
+        // Display valid bogies only
+        System.out.println("\nValid Bogies in Train:");
+        for (PassengerBogie b : bogies) {
+            b.display();
         }
-
-        long endLoop = System.nanoTime();
-        long loopTime = endLoop - startLoop;
-
-        // ---------------- STREAM APPROACH ----------------
-        long startStream = System.nanoTime();
-
-        List<Bogie> streamResult = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
-
-        long endStream = System.nanoTime();
-        long streamTime = endStream - startStream;
-
-        // Step 3: Output Results
-        System.out.println("Loop Filtered Count: " + loopResult.size());
-        System.out.println("Stream Filtered Count: " + streamResult.size());
-
-        System.out.println("\nLoop Execution Time: " + loopTime + " ns");
-        System.out.println("Stream Execution Time: " + streamTime + " ns");
     }
 }

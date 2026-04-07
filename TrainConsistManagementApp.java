@@ -3,24 +3,30 @@ import java.util.*;
 public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
-        // Step 1: Create array of bogie names
-        String[] bogieNames = {
-            "Sleeper",
-            "AC Chair",
-            "First Class",
-            "General",
-            "Luxury"
-        };
+        // Step 1: Create array of Bogie IDs (unsorted)
+        String[] bogieIds = {"BG101", "BG205", "BG309", "BG412", "BG550"};
 
-        // Step 2: Display before sorting
-        System.out.println("Before Sorting:");
-        System.out.println(Arrays.toString(bogieNames));
+        // Step 2: Take input from user
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Bogie ID to search: ");
+        String searchKey = sc.nextLine();
 
-        // Step 3: Sort using Arrays.sort()
-        Arrays.sort(bogieNames);
+        // Step 3: Linear Search Logic
+        boolean found = false;
 
-        // Step 4: Display after sorting
-        System.out.println("\nAfter Sorting (Alphabetical):");
-        System.out.println(Arrays.toString(bogieNames));
+        for (int i = 0; i < bogieIds.length; i++) {
+            if (bogieIds[i].equals(searchKey)) {
+                found = true;
+                System.out.println("Bogie ID found at position: " + i);
+                break; // stop immediately when found
+            }
+        }
+
+        // Step 4: Result if not found
+        if (!found) {
+            System.out.println("Bogie ID not found.");
+        }
+
+        sc.close();
     }
 }
